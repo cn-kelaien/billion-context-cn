@@ -52,7 +52,7 @@ dsh plugin --profile <你的 profile 名> add billion-context-cn
 
 ```json
 {
-  "dependencies": { "billion-context-cn": "1.0.0" },
+  "dependencies": { "billion-context-cn": "1.0.1" },
   "dsh": {
     "profile": {
       "bundles": ["...", "billion-context-cn"]
@@ -91,7 +91,7 @@ pnpm add billion-context-cn
 ```powershell
 git clone https://github.com/cn-kelaien/billion-context-cn.git
 Set-Location .\billion-context-cn
-npm pack                     # 生成 billion-context-cn-1.0.0.tgz
+npm pack                     # 生成 billion-context-cn-1.0.1.tgz
 # 然后在 DSH profile 目录：pnpm add <tgz 的绝对路径>
 # 并把 "billion-context-cn" 加入 dsh.profile.bundles
 ```
@@ -119,6 +119,7 @@ npm install -g billion-context-cn --prefix=~/.local
    - 工具列表中 `compress`、`decompress`、`search_context`、`acp_status`、`acp_cache` 的描述为中文；
    - 在 DSH profile 的 `billion-context` 代理诊断中，`/__bili/packs` 应列出 `zh-cn`（来源 `shipped:zh-cn`），未配置 `promptPack` 时 `/__bili/config` 或实际渲染出的系统提示使用中文。
 4. 不需要、也不建议再往 `~/.config/billion-context/billion-context.json` 里手写 `promptPack` 或 `prompts`；内置已经生效。
+   > 如果 `~/.config/billion-context/packs/` 下还留有旧版手工复制的同名 `zh-cn.json`，它会遮蔽内置的 `shipped:zh-cn`；请先备份并移走该文件，再重新检查 `/__bili/packs`。
 
 > 想显式声明或临时切回英文：
 >
@@ -141,7 +142,7 @@ npm install -g billion-context-cn --prefix=~/.local
 | --- | --- |
 | `dist/chunks/bili-GMQIBOHH.js` | `COMPRESS_PHILOSOPHY`、`HOW_TO_COMPRESS_RULES`、`TIER2_DISTILL_RULES`、`TIER3_CONDENSE_RULES` 四个默认规则常量的值替换为简体中文（即 `defaultPrompts` 默认四段）。 |
 | `dist/chunks/bili-Z22UTLRN.js` | 新增内置包 `zhCnPack`（`name: "zh-cn"`、`source: "shipped:zh-cn"`），并接入 `shippedPacksSource.resolve/list`；`resolveCompressSurfaceDetailed` 中 `s.promptPack` 为空时默认取 `"zh-cn"`。 |
-| `package.json` | 包名改为 `billion-context-cn`，版本 `1.0.0`，作者保留 `ranxianglei` 并新增贡献者 `cn-kelaien`，仓库/主页/issue 指向本项目；移除上游 devDependencies 与仅在源码仓库可用的构建脚本，避免从 git 安装时触发不存在的脚本。 |
+| `package.json` | 包名改为 `billion-context-cn`，版本 `1.0.0`（当前 `1.0.1`），作者保留 `ranxianglei` 并新增贡献者 `cn-kelaien`，仓库/主页/issue 指向本项目；移除上游 devDependencies 与仅在源码仓库可用的构建脚本，避免从 git 安装时触发不存在的脚本。 |
 | `dsh.bundle.patch.yml` | 仅把两个插入项的模块名改为 `billion-context-cn` 与 `billion-context-cn/dsh-compaction-gate`；其余行为与上游一致。 |
 | `README.md`、`NOTICE.md`、`zh-cn/`、`tools/` | 中文说明、署名与许可说明、中文提示包资源与可复现的构建/校验脚本（上游 `README.*` 原样移动到 `docs/upstream/`）。 |
 
@@ -188,4 +189,5 @@ node tools/verify-cn.mjs ".\release"   # 需能解析 zod 等运行依赖
 
 ## 版本记录
 
+- **1.0.1**（2026-12-25）：修复 DSH 客户端模块注册 id 与 `plugins.bundle.config` 槽位 key 仍为上游 `billion-context`，导致「loaded without registering "billion-context-cn"」并触发页面插件同步失败的问题；构建脚本与离线校验脚本新增对应断言。
 - **1.0.0**（2026-12-24）：首个简体中文开箱版。基于上游 billion-context 0.1.219（commit `9c4e7d4b`），内嵌四段中文默认压缩规则、内置 `zh-cn` 提示包并默认启用；包名与 DSH bundle 模块名改为 `billion-context-cn`；补齐中文说明、署名与离线构建/校验工具。

@@ -5,11 +5,12 @@
 //   node tools/build-cn.mjs --upstream <已安装的 billion-context 包目录> --out <输出目录>
 //
 // 它只使用 Node 内置模块，不需要安装上游 devDependencies，也不联网。
-// 做四件事：
+// 做五件事：
 //   1. 把 dist 里四段默认压缩规则（系统提示 + nudge 共用的 defaultPrompts）替换为中文；
 //   2. 把 zh-cn 提示包注册进内置提示包源（shippedPacksSource），名字为 zh-cn；
 //   3. 未显式配置 compress.promptPack 时默认使用 zh-cn（开箱即用）；
-//   4. 生成 billion-context-cn 的 package.json / dsh.bundle.patch.yml / README / LICENSE 等发行文件。
+//   4. 把 DSH 客户端产物的模块 id 与 plugins.bundle.config 槽位 key 从上游 billion-context 改为本包 billion-context-cn；
+//   5. 生成 billion-context-cn 的 package.json / dsh.bundle.patch.yml / README / LICENSE 等发行文件。
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -32,13 +33,13 @@ function parseArgs(argv) {
 
 const args = parseArgs(process.argv.slice(2));
 if (args.help || !args.upstream || !args.out) {
-  console.log('用法: node tools/build-cn.mjs --upstream <billion-context 包目录> --out <输出目录> [--version 1.0.0]');
+  console.log('用法: node tools/build-cn.mjs --upstream <billion-context 包目录> --out <输出目录> [--version 1.0.1]');
   process.exit(args.help ? 0 : 1);
 }
 
 const upstream = path.resolve(args.upstream);
 const out = path.resolve(args.out);
-const VERSION = args.version || '1.0.0';
+const VERSION = args.version || '1.0.1';
 const FIXED_DESC = 'billion-context 简体中文提示包（开箱即用，随 billion-context-cn 发行）';
 
 if (out === path.parse(out).root || out.length < 8) throw new Error('拒绝使用输出目录: ' + out);
@@ -180,6 +181,23 @@ if (z22.split(OLD_DEFAULT).length - 1 !== 1) throw new Error('Z22 的 resolveCom
 z22 = z22.replace(OLD_DEFAULT, NEW_DEFAULT);
 fs.writeFileSync(z22Path, z22);
 
+fs.writeFileSync(z22Path, z22);
+
+// ---------- 3.5 补丁 DSH 客户端：模块 id 与配置槽位 key 必须等于包名 ----------
+const clientPath = path.join(out, 'dist', 'agent', 'dsh-native-client.js');
+let client = fs.readFileSync(clientPath, 'utf8');
+const clientRewrites = [
+  ['window.__ModuleLoader__.load({ id: "billion-context", factory', 'window.__ModuleLoader__.load({ id: "billion-context-cn", factory'],
+  ['ctx.slots.register({ name: "plugins.bundle.config", key: "billion-context", locale: NS }, panel(false))', 'ctx.slots.register({ name: "plugins.bundle.config", key: "billion-context-cn", locale: NS }, panel(false))']
+];
+for (const [from, to] of clientRewrites) {
+  const n = client.split(from).length - 1;
+  if (n !== 1) throw new Error(`DSH 客户端结构变化：${from.slice(0, 48)}… 出现 ${n} 次，预期 1 次`);
+  client = client.replace(from, to);
+}
+fs.writeFileSync(clientPath, client);
+
+
 // ---------- 4. 生成 package.json ----------
 const pkg = {
   ...upPkg,
@@ -231,4 +249,5 @@ console.log('上游:', upPkg.name + '@' + upPkg.version, 'build-info.commit=' + 
 console.log('中文规则长度:', Object.fromEntries(Object.entries(TEXTS).map(([k, v]) => [k, v.length])));
 console.log('GMQ 替换:', JSON.stringify(gmqStats));
 console.log('Z22: zhCnPack 已注册，默认 promptPack 未配置时使用 zh-cn');
+console.log('DSH 客户端: 模块 id 与 plugins.bundle.config 槽位 key 已改为 billion-context-cn');
 console.log('输出包名/版本:', pkg.name + '@' + pkg.version);

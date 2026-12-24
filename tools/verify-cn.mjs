@@ -46,6 +46,15 @@ check(explicitDefault.packName === 'default' && Object.keys(explicitDefault.surf
 const explicitZh = z22.resolveCompressSurfaceDetailed({ promptPack: 'zh-cn' }, { projectDir: path.join(dir, '__no_project_packs__'), userDirs: [] });
 check(explicitZh.packName === 'zh-cn', '显式 promptPack:"zh-cn" 未解析');
 const packs = z22.listResolvedPacks ? z22.listResolvedPacks({ projectDir: path.join(dir, '__no_project_packs__'), userDirs: [] }) : null;
+// 2.5) DSH 客户端注册 id 与插件配置槽位 key 必须等于包名，否则宿主报 loaded without registering
+const clientFile = path.join(dir, 'dist/agent/dsh-native-client.js');
+check(fs.existsSync(clientFile), '缺少 DSH 客户端产物 dist/agent/dsh-native-client.js');
+const client = fs.existsSync(clientFile) ? fs.readFileSync(clientFile, 'utf8') : '';
+check(client.includes('window.__ModuleLoader__.load({ id: "billion-context-cn", factory'), 'DSH 客户端模块注册 id 不是 billion-context-cn');
+check(client.includes('ctx.slots.register({ name: "plugins.bundle.config", key: "billion-context-cn", locale: NS }, panel(false))'), 'DSH 客户端 plugins.bundle.config 槽位 key 不是 billion-context-cn');
+check(!client.includes('window.__ModuleLoader__.load({ id: "billion-context", factory'), 'DSH 客户端仍注册上游 billion-context 模块 id');
+check(!client.includes('key: "billion-context", locale: NS'), 'DSH 客户端仍使用上游 billion-context 配置槽位 key');
+
 
 // 3) 系统提示（默认 prompts + 内置 pack 的 promptSections）
 const sys = gmq.buildCompressSystemPrompt(gmq.defaultPrompts, noConfig.surface.promptSections);

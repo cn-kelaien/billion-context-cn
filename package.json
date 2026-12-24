@@ -1,6 +1,6 @@
 {
   "name": "billion-context-cn",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "billion-context 简体中文开箱版：完整内置上游插件并默认启用中文提示包（四段压缩规则、系统提示段落、提醒文案、工具描述均为中文），安装重启即用，缓解多轮对话后模型逐渐改用英文思考的问题。基于 ranxianglei/billion-context 0.1.219（MIT + 署名附加条款）。",
   "type": "module",
   "main": "dist/index.js",

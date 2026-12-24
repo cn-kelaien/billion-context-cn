@@ -1,4 +1,4 @@
-window.__ModuleLoader__.load({ id: "billion-context", factory: (require) => {
+window.__ModuleLoader__.load({ id: "billion-context-cn", factory: (require) => {
 var module = { exports: {} };
 var exports = module.exports;
 
@@ -766,7 +766,7 @@ function apply(ctx) {
   );
   ctx.slots.inject(
     "plugins.bundle.config",
-    () => ctx.slots.register({ name: "plugins.bundle.config", key: "billion-context", locale: NS }, panel(false))
+    () => ctx.slots.register({ name: "plugins.bundle.config", key: "billion-context-cn", locale: NS }, panel(false))
   );
   const ctxGate = readCtxTabFace();
   if (!ctxGate.hidden) {
