@@ -208,6 +208,7 @@ const pkg = {
     repo: 'https://github.com/cn-kelaien/billion-context-cn'
   }
 };
+pkg.bin = { bili: 'dist/index.js', 'bili-proxy': 'dist/index.js' };
 delete pkg.devDependencies;
 fs.writeFileSync(path.join(out, 'package.json'), JSON.stringify(pkg, null, 2) + '\n');
 
