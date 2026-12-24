@@ -4,7 +4,7 @@
 [![npm](https://img.shields.io/badge/npm-billion--context--cn-CB3837)](https://www.npmjs.com/package/billion-context-cn)
 [![基于上游](https://img.shields.io/badge/upstream-billion--context%200.1.219-blue)](https://github.com/ranxianglei/billion-context)
 
-> **完整安装，不是只有提示词。** 安装本包就等于安装完整的 [billion-context](https://github.com/ranxianglei/billion-context) 插件（压缩代理、DSH 原生插件、上下文压缩工具、Web 面板、文档等一并包含），并且**默认即用中文提示、无需任何手工配置**。
+> **完整安装，不是只有提示词。** 安装本包就等于安装完整的 [billion-context](https://github.com/ranxianglei/billion-context) 插件（压缩代理、DSH 原生插件、上下文压缩工具、Web 面板、文档等一并包含），并且**默认即用中文提示、无需任何手工配置**。警告⚠️：如果想让ai直接帮你装，请开一个新会话让ai操作，不要在已经有多轮对话的会话中操作
 
 ## 这是什么
 
