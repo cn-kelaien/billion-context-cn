@@ -14,6 +14,20 @@
 - **内置 `zh-cn` 提示包**（`shipped:zh-cn`），其中 `promptSections`（ACP 标签说明、工具使用说明、摘要使用说明、压缩哲学、何时不压缩、如何压缩）、`nudgeSections`（普通提醒抬头、紧急提醒抬头、二级/三级指引）与五个压缩工具的**工具描述和参数描述**均为中文；
 - **开箱默认启用**：未配置 `compress.promptPack` 时自动解析为内置 `zh-cn`；显式设置 `"promptPack": "default"` 仍可回到上游英文表面；
 - 完整保留上游发行包的 `dist/`、`hermes-plugin`、`paper`、`website`、文档等文件；不修改压缩算法、接口与数据格式。
+- 
+为什么要开发
+
+我在dsh中开发思维链插话插件时，要求大模型思维链应当保持使用中文思考，但发现随着对话轮次增加，思维链总是越来越倾向于使用英文，在大约到第七轮对话后，就会彻底漂移完全使用英文对话，根据llm的原理，下一个token由之前的token决定，在前轮次全部都是中文输入输出的情况下，不应该出现这种情况，因此我猜测可能是billion-context在压缩时大量输入英文提示词的原因，为此我单开对话，在完全相同的环境下使用相同的提示词，以是否启用billion-context为唯一变量，进行了试验，（漂移轮是指除引用部分外的大模型思考内容几乎完全变为英文的轮次，由于我的开发任务需要大量引用专有名词和文件路径，所以部分轮次英文字符占比高是正常的，，关键看是否发生漂移，即在图上是否被黄色区域覆盖）可以看到，在第七轮之后，开启billion-context的情况下，思维链彻底摆脱了通过skills给它的约束，完全转由英文思考，哪怕我在后续尝试对话干涉也无法制止，而未开启billion-context的对照组在同样的环境和提示词下，始终保持中文思考未偏移
+<img width="865" height="524" alt="image" src="https://github.com/user-attachments/assets/d4dab98d-fce3-4472-875b-aabd7c185b9b" />
+后续我尝试通过更改billion-context的提示词，翻译为中文来降低压缩过程中引用的英文字符含量（约降低了80%），使用更新后的插件按同样的方法在全新的设备上继续进行实验（对应曲线为C），结果让人欣喜，载入中文提示符之后，在原漂移轮均未出现漂移现象，之后我使用更新后的版本，新的的会话也没有出现语言偏移
+<img width="865" height="548" alt="image" src="https://github.com/user-attachments/assets/51489e8a-6d10-497c-9087-4395959feecb" />
+后续附上发现这个问题时的情况图
+
+<img width="865" height="545" alt="image" src="https://github.com/user-attachments/assets/8802854c-c1e3-4c90-acbf-dd0a31397696" />
+
+<img width="865" height="733" alt="image" src="https://github.com/user-attachments/assets/f496be92-86ea-434f-b366-32dc3d0bcf8f" />
+
+<img width="865" height="762" alt="image" src="https://github.com/user-attachments/assets/86d2b8dd-1fa3-4f85-b85a-10fdd160ae1f" />
 
 > ⚠️ 这是社区中文化衍生版，**不是上游官方项目**。上游署名、许可证（MIT + 署名附加条款）与修改说明见根目录 [NOTICE.md](NOTICE.md) 与 [LICENSE](LICENSE)。
 
