@@ -1,0 +1,116 @@
+{
+  "name": "billion-context-cn",
+  "version": "1.0.0",
+  "description": "billion-context 简体中文开箱版：完整内置上游插件并默认启用中文提示包（四段压缩规则、系统提示段落、提醒文案、工具描述均为中文），安装重启即用，缓解多轮对话后模型逐渐改用英文思考的问题。基于 ranxianglei/billion-context 0.1.219（MIT + 署名附加条款）。",
+  "type": "module",
+  "main": "dist/index.js",
+  "exports": {
+    ".": "./dist/agent/dsh-native.js",
+    "./server": "./dist/agent/opencode-native.js",
+    "./dsh": "./dist/agent/dsh-native.js",
+    "./dsh-compaction-gate": "./dist/agent/dsh-compaction-gate.js",
+    "./package.json": "./package.json",
+    "./dsh/package.json": "./package.json",
+    "./envelope-client": "./dist/agent/envelope-client.js",
+    "./client": "./dist/agent/dsh-native-client.js"
+  },
+  "bin": {
+    "bili": "./dist/index.js",
+    "bili-proxy": "./dist/index.js"
+  },
+  "scripts": {
+    "start": "node dist/index.js"
+  },
+  "keywords": [
+    "context",
+    "compression",
+    "proxy",
+    "acp",
+    "ai",
+    "agent",
+    "claude-code",
+    "cursor",
+    "codex",
+    "aider",
+    "anthropic",
+    "openai",
+    "pi-package",
+    "billion-context-cn",
+    "zh-cn",
+    "zh-CN",
+    "chinese",
+    "localization",
+    "deepseek-harness",
+    "dsh"
+  ],
+  "license": "MIT",
+  "author": "ranxianglei",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cn-kelaien/billion-context-cn.git"
+  },
+  "homepage": "https://github.com/cn-kelaien/billion-context-cn#readme",
+  "bugs": {
+    "url": "https://github.com/cn-kelaien/billion-context-cn/issues"
+  },
+  "dependencies": {
+    "mysql2": "^3.15.3",
+    "zod": "4.6.7"
+  },
+  "optionalDependencies": {
+    "jimp": "1.6.1"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    "LICENSE",
+    "NOTICE.md",
+    "README.md",
+    "docs/configuration.md",
+    "docs/configuration.zh-CN.md",
+    "docs/upstream",
+    "dist",
+    "dsh.bundle.patch.yml",
+    "hermes-plugin",
+    "paper/*.md",
+    "paper/figures/*.png",
+    "website/articles.json",
+    "website/blog/posts",
+    "zh-cn"
+  ],
+  "pi": {
+    "image": "https://raw.githubusercontent.com/ranxianglei/billion-context/master/docs/logo.png",
+    "extensions": [
+      "./dist/agent/billion-context.js"
+    ]
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./dsh.bundle.patch.yml"
+    },
+    "client": {
+      "platform": "web"
+    }
+  },
+  "contributors": [
+    {
+      "name": "kelaien",
+      "url": "https://github.com/cn-kelaien"
+    }
+  ],
+  "cnFork": {
+    "upstream": {
+      "name": "billion-context",
+      "version": "0.1.219",
+      "commit": "9c4e7d4b"
+    },
+    "locale": "zh-CN",
+    "maintainer": "cn-kelaien",
+    "repo": "https://github.com/cn-kelaien/billion-context-cn"
+  }
+}

@@ -1,0 +1,6 @@
+node_modules/
+test-env/
+artifacts/
+*.tgz
+*.log
+.DS_Store
