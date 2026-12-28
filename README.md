@@ -158,6 +158,10 @@ node tools/verify-cn.mjs ".\release"   # 需能解析 zod 等运行依赖
 
 上游版本变化后如 `dist` 结构改变，构建脚本会在定位不到预期代码时**直接报错**，不会静默产出坏包；请按新版本重新核对补丁点。
 
+### 发布到 npm
+
+发布由 `.github/workflows/publish.yml` 完成：推送 `v*` 标签（如 `v1.0.1`）时，工作流会校验标签与 `package.json` 的 `version` 一致、执行打包检查，然后运行 `npm publish --access public`。首次使用前需在 GitHub 仓库的 Settings → Secrets and variables → Actions 中添加 `NPM_TOKEN`（npm 访问令牌，需具备本包的发布权限）。
+
 ## 实测数据（为什么默认启用中文）
 
 我们在 2026-12-23 用同一个模型（deepseek-flash）、同一套 15 条真实用户消息重放了原始会话，做四组对照。纵坐标统计的是**思考文本中拉丁字母（A–Z、a–z）占全部字符的比例**，“英文主导步”定义为非空思考步中汉字占比 < 5% 且字符数 ≥ 30：
