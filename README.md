@@ -36,7 +36,7 @@
 ### 前置条件
 
 - Node.js **≥ 20**（上游要求；推荐 Node 22/24 LTS）；
-- 与上游兼容的宿主：DeepSeek Harness（DSH）、Claude Code、Codex、OpenCode、pi 等（中文默认规则位于共享的 `dist`，因此各宿主均享用中文提示；本发行版在 DSH 上做了端到端验证）。
+- 与上游兼容的宿主：DeepSeek Harness（DSH）、Claude Code、Codex、OpenCode、pi 等（中文默认规则位于共享的 `dist`，因此各宿主均享用中文提示）。本发行版已在 **DeepSeek Harness `0.4.0-rc.1`**（Windows desktop profile）上验证插件装载与压缩工具调用，并核对了 0.4 的客户端插槽契约；更早的 DSH 版本未声明兼容范围。
 
 > 如果你之前装过上游 `billion-context`，请先卸载/停用旧包，避免两个版本同时加载、端口与工具重复。
 
